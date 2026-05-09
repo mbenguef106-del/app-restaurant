@@ -1,21 +1,41 @@
-import { Button } from "@/components/ui/button"
+import { BrowserRouter, Routes, Route } from "react-router-dom"
+import Home from "./pages/auth/Home"
+import Login from "./pages/auth/login"
+import Register from "./pages/auth/Register"
+import ForgotPassword from "./pages/auth/forgotPass"
+import ResetPassword from "./pages/auth/reset"
+import PasswordChanged from "./pages/auth/changed"
+import VerificationSent from "./pages/auth/Succes"
+import Specialmenu from "./pages/dashboard/Parfums"
+import DashboardLayout from "./Layouts/DashboardLayout"
+import Orders from "./pages/dashboard/Order"
+import PendingOrders from "./pages/dashboard/PendingOrder"
+import Parfums from "./pages/dashboard/Parfums"
+import PlaceOrder from "./pages/dashboard/PlaceOrder"
 
-export function App() {
+export default function App() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        {/* AUTH */}
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/password-changed" element={<PasswordChanged />} />
+        <Route path="/verification-sent" element={<VerificationSent />} />
+
+        {/* DASHBOARD */}
+        <Route path="/dashboard" element={<DashboardLayout />}>
+          <Route index element={<Specialmenu />} />
+          <Route path="parfums" element={<Parfums />} />
+          <Route path="orders" element={<Orders />} />
+          <Route path="pending-orders" element={<PendingOrders />} />
+
+          <Route path="place-order" element={<PlaceOrder />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
-
-export default App
