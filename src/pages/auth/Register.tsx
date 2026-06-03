@@ -1,119 +1,142 @@
-import { FcGoogle } from "react-icons/fc";
-import { FaFacebookF, FaCheckCircle } from "react-icons/fa";
-import { NavLink } from "react-router-dom";
-import { useState } from "react";
+import { FaCheckCircle } from "react-icons/fa"
+import { NavLink, useNavigate } from "react-router-dom"
+import { useState } from "react"
+import { Lock } from "lucide-react"
+import { toast } from "sonner"
 
 export default function Register() {
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const [confirm, setConfirm] = useState("")
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirm, setConfirm] = useState("");
+  const navigate = useNavigate()
 
-  const isEmailValid = email.includes("@");
-  const isPasswordMatch = password === confirm && confirm.length > 0;
+  const isPasswordMatch = password === confirm && confirm.length > 0
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+
+    if (!email || !password || !confirm) {
+      toast.error("Remplissez tous les champs ❌")
+      return
+    }
+
+    if (!email.includes("@")) {
+      toast.error("Email invalide ❌")
+      return
+    }
+
+    if (password !== confirm) {
+      toast.error("Les mots de passe ne correspondent pas ❌")
+      return
+    }
+
+    localStorage.setItem(
+      "Info-user",
+      JSON.stringify({
+        email,
+        password,
+      })
+    )
+
+    toast.success("Compte créé avec succès ✅")
+    navigate("/login")
+  }
 
   return (
     <div className="flex min-h-screen">
-
-      {/* IMAGE */}
-      <div
-        className="w-1/2 bg-cover bg-center"
-        style={{
-          backgroundImage: "url('/images/photo.png')",
-        }}
-      ></div>
-
       {/* FORM */}
-      <div className="w-1/2 bg-white flex items-center justify-center px-10">
-        <div className="w-full max-w-md">
-
+      <div className="flex w-1/2 items-center justify-center px-10">
+        <form
+          onSubmit={handleSubmit}
+          className="w-full max-w-md space-y-4"
+        >
           {/* TITLE */}
-          <h1 className="text-4xl font-bold mb-8">
-            Create Account
-          </h1>
+          <h1 className="mb-8 text-4xl font-bold">Registration</h1>
 
-          {/* EMAIL + CHECK */}
+          {/* EMAIL */}
           <div className="relative mb-4">
+            <span className="absolute top-1/2 left-3 -translate-y-1/2 font-bold text-yellow-500">
+              @
+            </span>
+
             <input
               type="email"
               placeholder="Email address"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full border p-3 rounded-md pr-10"
+              className="w-full rounded-md border p-3 pr-10 pl-10"
             />
-            {isEmailValid && (
-              <FaCheckCircle className="absolute right-3 top-3 text-green-500" />
-            )}
           </div>
 
           {/* PASSWORD */}
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="w-full border p-3 mb-4 rounded-md"
-          />
+          <div className="relative">
+            <Lock
+              size={18}
+              className="absolute top-1/2 left-3 -translate-y-1/2 text-yellow-500"
+            />
+
+            <input
+              type="password"
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full rounded-md border p-3 pr-10 pl-12"
+            />
+          </div>
 
           {/* CONFIRM PASSWORD */}
-          <div className="relative mb-6">
+          <div className="relative mt-6">
+            <Lock
+              size={18}
+              className="absolute top-1/2 left-3 -translate-y-1/2 text-yellow-500"
+            />
+
             <input
               type="password"
               placeholder="Confirm Password"
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
-              className="w-full border p-3 rounded-md pr-10"
+              className="w-full rounded-md border p-3 pr-10 pl-12"
             />
+
             {isPasswordMatch && (
-              <FaCheckCircle className="absolute right-3 top-3 text-green-500" />
+              <FaCheckCircle className="absolute top-1/2 right-3 -translate-y-1/2 text-green-500" />
             )}
           </div>
 
-          {/* BUTTON */}
-          <button className="w-full bg-[#D4AF37] text-white py-3 rounded-md hover:bg-black transition">
-            Sign Up
-          </button>
-
-          {/* TERMS TEXT */}
-          <p className="text-xs text-gray-500 mt-4 text-center leading-relaxed">
-            By signing up below, you agree to the{" "}
-            <span className="text-[#D4AF37] font-semibold">Terms of Use</span> and{" "}
-            <span className="text-[#D4AF37] font-semibold">Privacy Notice</span>.
+          {/* TERMS */}
+          <p className="mt-4 text-center text-sm text-gray-500">
+            By signing up, you agree to the{" "}
+            <span className="font-semibold text-yellow-500">
+              Terms of Use
+            </span>{" "}
+            and{" "}
+            <span className="font-semibold text-yellow-500">
+              Privacy Notice
+            </span>
           </p>
 
-          {/* OR */}
-          <div className="flex items-center gap-4 my-6">
-            <div className="flex-1 h-[1px] bg-gray-300"></div>
-            <span className="text-sm text-gray-500">OR</span>
-            <div className="flex-1 h-[1px] bg-gray-300"></div>
-          </div>
-
-          {/* SOCIAL */}
-          <div className="flex gap-4 mb-6">
-
-            <button className="w-1/2 border p-3 rounded-md flex items-center justify-center gap-2">
-              <FcGoogle className="text-2xl" />
-              Google
-            </button>
-
-            <button className="w-1/2 border p-3 rounded-md flex items-center justify-center gap-2">
-              <FaFacebookF className="text-blue-600" />
-              Facebook
-            </button>
-
-          </div>
+          {/* BUTTON */}
+          <button
+            type="submit"
+            className="w-full rounded-md bg-[#D4AF37] py-3 text-white transition hover:bg-black"
+          >
+            Sign Up
+          </button>
 
           {/* LOGIN LINK */}
           <p className="text-center text-sm text-gray-500">
             Already have an account?{" "}
-            <NavLink to="/login" className="text-[#D4AF37] font-semibold hover:underline">
+            <NavLink
+              to="/login"
+              className="font-semibold text-[#D4AF37] hover:underline"
+            >
               Login
             </NavLink>
           </p>
-
-        </div>
+        </form>
       </div>
-
     </div>
-  );
+  )
 }

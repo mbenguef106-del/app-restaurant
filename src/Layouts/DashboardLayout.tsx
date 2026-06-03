@@ -9,15 +9,17 @@ import {
   LayoutDashboard,
   Search,
   Bell,
+  Package,
 } from "lucide-react";
 
 export default function DashboardLayout() {
   const menuItems = [
     { path: "/dashboard/parfums", icon: Sparkles },
+    { path: "/dashboard/statistics", icon: BarChart3 },
     { path: "/dashboard/commandes", icon: ShoppingBag },
+    { path: "/dashboard/products", icon: Package },
     { path: "/dashboard/clients", icon: Users },
     { path: "/dashboard/livraisons", icon: Truck },
-    { path: "/dashboard/statistiques", icon: BarChart3 },
     { path: "/dashboard/settings", icon: Settings },
   ];
 

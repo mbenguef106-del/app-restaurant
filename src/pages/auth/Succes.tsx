@@ -1,62 +1,48 @@
-import { FaCheckCircle } from "react-icons/fa";
-import { NavLink } from "react-router-dom";
+import { FaCheckCircle } from "react-icons/fa"
+import { NavLink } from "react-router-dom"
 
 export default function VerificationSent() {
-  const email = "mbenguef106@gmail.com";
+  const user = JSON.parse(
+  localStorage.getItem("Info-user") || "{}"
+)
 
   return (
     <div className="flex min-h-screen">
-
-      {/* IMAGE GAUCHE */}
-      <div
-        className="w-1/2 bg-cover bg-center"
-        style={{
-          backgroundImage: "url('/images/photo.png')",
-        }}
-      ></div>
-
-      {/* CONTENT DROITE */}
-      <div className="w-1/2 bg-white flex items-center justify-center px-10">
-        <div className="text-center max-w-md">
-
+      
+      <div className="flex w-1/2 items-center justify-center bg-white px-10">
+        <div className="max-w-md text-center">
           {/* ICON */}
-          <FaCheckCircle className="text-green-500 text-6xl mx-auto mb-6" />
+          <FaCheckCircle className="mx-auto mb-6 text-6xl text-green-500" />
 
           {/* TITLE */}
-          <h1 className="text-4xl font-bold mb-4">
-            Verification Sent
-          </h1>
+          <h1 className="mb-4 text-4xl font-bold">Verification Sent</h1>
 
           {/* MESSAGE */}
-          <p className="text-gray-600 mb-2">
+          <p className="mb-2 text-gray-600">
             We have sent a verification link to your email
           </p>
 
           {/* EMAIL */}
-          <p className="font-semibold text-black mb-6">
-            {email}
-          </p>
+         <p className="mb-6 font-semibold">{user.email}</p>
 
           {/* INSTRUCTION */}
-          <p className="text-gray-500 text-sm mb-10 leading-relaxed">
+          <p className="mb-10 text-sm leading-relaxed text-gray-500">
             Click on the link in your mail box & all done.
           </p>
 
           {/* BUTTON BACK LOGIN */}
           <NavLink to="/login">
-            <button className="w-full bg-[#D4AF37] text-white py-3 rounded-md hover:bg-black transition">
+            <button className="w-full rounded-md bg-[#D4AF37] py-3 text-white transition hover:bg-black">
               Back to Login
             </button>
           </NavLink>
 
           {/* MESSAGE SUCCESS EN BAS */}
-          <p className="text-green-500 text-sm mt-6 font-medium">
+          <p className="mt-6 text-sm font-medium text-green-500">
             Verification Link Sent Successfully
           </p>
-
         </div>
       </div>
-
     </div>
-  );
+  )
 }
